@@ -24,7 +24,7 @@ private const val ARG_PARAM2 = "param2"
 class KategoriFragment : Fragment() {
 
     private lateinit var binding: FragmentKategoriBinding
-    private val arKategori = ArrayList<DcKategori>()
+    private lateinit var arKategori:  ArrayList<DcKategori>
     private lateinit var adapterKategori: AdapterRecView
     private var posisiEdit = -1
 
@@ -33,14 +33,13 @@ class KategoriFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // Inflate the layout for this fragment
         binding = FragmentKategoriBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        arKategori = (requireActivity() as MainActivity).arKategori
         val jenis = arrayOf("Income", "Expense")
 
         val adapterJenis = ArrayAdapter(
@@ -162,14 +161,23 @@ class KategoriFragment : Fragment() {
     }
 
     private fun DeleteData(pos: Int) {
+        val arIncome = (requireActivity() as MainActivity).arIncome
+        for (income in arIncome) {
+            if (income.idKategori == arKategori[pos].id) {
+                Toast.makeText(
+                    requireContext(),
+                    "Kategori sedang digunakan",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return
+            }
+        }
         arKategori.removeAt(pos)
         adapterKategori.notifyItemRemoved(pos)
-
         resetForm()
-
         Toast.makeText(
             requireContext(),
-            "Kategori berhasil dihapus",
+            "Kategori sukses dihapus",
             Toast.LENGTH_SHORT
         ).show()
     }
