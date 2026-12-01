@@ -11,8 +11,10 @@ import com.mywallet.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+
     val arKategori = ArrayList<DcKategori>()
     val arIncome = ArrayList<DcTransaksi>()
+    val arExpense = ArrayList<DcTransaksi>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +39,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnIncome.setOnClickListener {
             replaceFragment(IncomeFragment())
+        }
+
+        binding.btnExpense.setOnClickListener {
+            replaceFragment(ExpenseFragment())
         }
     }
 
