@@ -109,7 +109,7 @@ class KategoriFragment : Fragment() {
 
         arKategori.add(kategori)
         adapterKategori.notifyItemInserted(arKategori.size - 1)
-
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
 
         Toast.makeText(
@@ -148,9 +148,8 @@ class KategoriFragment : Fragment() {
         }
 
         arKategori[posisiEdit].nama = nama
-
         adapterKategori.notifyItemChanged(posisiEdit)
-
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
 
         Toast.makeText(
@@ -172,8 +171,20 @@ class KategoriFragment : Fragment() {
                 return
             }
         }
+        val arExpense = (requireActivity() as MainActivity).arExpense
+        for (expense in arExpense) {
+            if (expense.idKategori == arKategori[pos].id) {
+                Toast.makeText(
+                    requireContext(),
+                    "Kategori sedang digunakan",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return
+            }
+        }
         arKategori.removeAt(pos)
         adapterKategori.notifyItemRemoved(pos)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),

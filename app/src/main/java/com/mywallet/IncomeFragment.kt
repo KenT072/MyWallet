@@ -160,6 +160,7 @@ class IncomeFragment : Fragment() {
 
         arIncome.add(income)
         adapterIncome.notifyItemInserted(arIncome.size - 1)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),
@@ -194,7 +195,7 @@ class IncomeFragment : Fragment() {
         if (kategoriIncome.isEmpty()) {
             Toast.makeText(
                 requireContext(),
-                "Buat kategori Income terlebih dahulu",
+                "Buat kategori Income lebih dulu",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -212,7 +213,7 @@ class IncomeFragment : Fragment() {
         if (tanggal.isEmpty()) {
             Toast.makeText(
                 requireContext(),
-                "Pilih tanggal terlebih dahulu",
+                "Pilih tanggal lebih dulu",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -226,10 +227,11 @@ class IncomeFragment : Fragment() {
         arIncome[posisiEdit].nominal = nominal
         arIncome[posisiEdit].tanggal = tanggal
         adapterIncome.notifyItemChanged(posisiEdit)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),
-            "Income berhasil diubah",
+            "Income sukses diubah",
             Toast.LENGTH_SHORT
         ).show()
     }
@@ -237,10 +239,11 @@ class IncomeFragment : Fragment() {
     private fun DeleteData(pos: Int) {
         arIncome.removeAt(pos)
         adapterIncome.notifyItemRemoved(pos)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),
-            "Income berhasil dihapus",
+            "Income sukses dihapus",
             Toast.LENGTH_SHORT
         ).show()
     }

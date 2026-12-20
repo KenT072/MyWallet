@@ -132,7 +132,7 @@ class ExpenseFragment : Fragment() {
         if (kategoriExpense.isEmpty()) {
             Toast.makeText(
                 requireContext(),
-                "Buat kategori Expense terlebih dahulu",
+                "Buat kategori Expense lebih dulu",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -141,7 +141,7 @@ class ExpenseFragment : Fragment() {
         if (keterangan.isBlank() || nominal == null || nominal <= 0) {
             Toast.makeText(
                 requireContext(),
-                "Keterangan dan nominal harus diisi dengan benar",
+                "Keterangan dan nominalnya diisi dengan benar",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -150,7 +150,7 @@ class ExpenseFragment : Fragment() {
         if (tanggal.isEmpty()) {
             Toast.makeText(
                 requireContext(),
-                "Pilih tanggal terlebih dahulu",
+                "Pilih tanggal lebih dulu",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -168,6 +168,7 @@ class ExpenseFragment : Fragment() {
         )
         arExpense.add(expense)
         adapterExpense.notifyItemInserted(arExpense.size - 1)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),
@@ -201,7 +202,7 @@ class ExpenseFragment : Fragment() {
         if (kategoriExpense.isEmpty()) {
             Toast.makeText(
                 requireContext(),
-                "Buat kategori Expense terlebih dahulu",
+                "Buat kategori Expense lebih dulu",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -209,7 +210,7 @@ class ExpenseFragment : Fragment() {
         if (keterangan.isBlank() || nominal == null || nominal <= 0) {
             Toast.makeText(
                 requireContext(),
-                "Keterangan dan nominal harus diisi dengan benar",
+                "Keterangan dan nominal diisi dengan benar",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -218,7 +219,7 @@ class ExpenseFragment : Fragment() {
         if (tanggal.isEmpty()) {
             Toast.makeText(
                 requireContext(),
-                "Pilih tanggal terlebih dahulu",
+                "Pilih tanggal lebih dulu",
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -229,6 +230,7 @@ class ExpenseFragment : Fragment() {
         arExpense[posisiEdit].nominal = nominal
         arExpense[posisiEdit].tanggal = tanggal
         adapterExpense.notifyItemChanged(posisiEdit)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),
@@ -240,6 +242,7 @@ class ExpenseFragment : Fragment() {
     private fun DeleteData(pos: Int) {
         arExpense.removeAt(pos)
         adapterExpense.notifyItemRemoved(pos)
+        (requireActivity() as MainActivity).simpanKeSP()
         resetForm()
         Toast.makeText(
             requireContext(),
